@@ -1,5 +1,11 @@
 # @enzymefinance/environment
 
+## 6.3.116
+
+### Patch Changes
+
+- [#924](https://github.com/enzymefinance/sdk/pull/924) [`f5259b6`](https://github.com/enzymefinance/sdk/commit/f5259b6b904f03c245206abb126184621ba7459e) Thanks [@saurabhfegade](https://github.com/saurabhfegade)! - deregister APE, sUSD, and the Curve DAI/USDC/USDT/sUSD pool on ethereum
+
 ## 6.3.115
 
 ### Patch Changes
