@@ -1741,13 +1741,11 @@ export default defineAssetList(Network.ETHEREUM, [
     decimals: 18,
     id: "0x4d224452801aced8b2f0aebe155379bb5d594381",
     name: "ApeCoin",
-    releases: [sulu],
+    releases: [],
     symbol: "APE",
     type: AssetType.PRIMITIVE,
     priceFeed: {
-      type: PriceFeedType.PRIMITIVE_CHAINLINK,
-      aggregator: "0xc7de7f4d4c9c991ff62a07d18b3e31e349833a18",
-      rateAsset: RateAsset.ETH,
+      type: PriceFeedType.NONE,
     },
   },
   {
