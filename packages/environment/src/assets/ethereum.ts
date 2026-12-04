@@ -4186,7 +4186,7 @@ export default defineAssetList(Network.ETHEREUM, [
     id: "0xc25a3a3b969415c80451098fa907ec722572917f",
     name: "Curve.fi DAI/USDC/USDT/sUSD",
     pool: "0xa5407eae9ba41422680e2e00537571bcc53efbfd",
-    releases: [sulu],
+    releases: [],
     staking: [],
     symbol: "crvPlain3andSUSD",
     template: CurvePoolTemplate.BASE,
@@ -4198,9 +4198,7 @@ export default defineAssetList(Network.ETHEREUM, [
       "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
     ],
     priceFeed: {
-      type: PriceFeedType.DERIVATIVE_CURVE,
-      address: "0x7e6130e497035a34a08e0f18b7a9b0fa06ed013e",
-      ipa: "0x9579f735d0c93b5eef064fe312ca3509bd695206",
+      type: PriceFeedType.NONE,
     },
   },
   {
