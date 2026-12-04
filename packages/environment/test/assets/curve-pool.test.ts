@@ -71,10 +71,9 @@ test.each(lps)("curve pool redemption possible: $symbol ($name): $id", async (as
       }),
     );
 
-    expect(
-      balances,
-      "Pool balances are not readable, so proportional redemption is not possible",
-    ).toHaveLength(asset.underlyings.length);
+    expect(balances, "Pool balances are not readable, so proportional redemption is not possible").toHaveLength(
+      asset.underlyings.length,
+    );
   }
 });
 
