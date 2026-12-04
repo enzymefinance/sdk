@@ -1953,13 +1953,11 @@ export default defineAssetList(Network.ETHEREUM, [
     decimals: 18,
     id: "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
     name: "Synth sUSD (retired)",
-    releases: [sulu, encore],
+    releases: [],
     symbol: "sUSD",
     type: AssetType.PRIMITIVE,
     priceFeed: {
-      type: PriceFeedType.PRIMITIVE_CHAINLINK,
-      aggregator: "0x8e0b7e6062272b5ef4524250bfff8e5bd3497757",
-      rateAsset: RateAsset.ETH,
+      type: PriceFeedType.NONE,
     },
   },
   {
@@ -5259,13 +5257,12 @@ export default defineAssetList(Network.ETHEREUM, [
     decimals: 18,
     id: "0xf80758ab42c3b07da84053fd88804bcb6baa4b5c",
     name: "Uniswap sUSD/ETH Pool",
-    releases: [sulu],
+    releases: [],
     symbol: "UNI-V2",
     type: AssetType.UNISWAP_V2_POOL,
     underlyings: ["0x57ab1ec28d129707052df4df418d58a2d46d5f51", "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"],
     priceFeed: {
-      type: PriceFeedType.DERIVATIVE_UNISWAP_V2_POOL,
-      address: "0xdbc1162ea1ab770f0ba5fb494e0010e68351e3b0",
+      type: PriceFeedType.NONE,
     },
   },
   {

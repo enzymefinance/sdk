@@ -2,4 +2,4 @@
 "@enzymefinance/environment": patch
 ---
 
-deregister APE on ethereum
+deregister APE & sUSD on ethereum
