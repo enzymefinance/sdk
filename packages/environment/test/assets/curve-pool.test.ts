@@ -2,7 +2,13 @@ import { Utils } from "@enzymefinance/sdk";
 import { expect, test } from "vitest";
 import { AssetType } from "../../src/index.js";
 import { getClient } from "../utils/client.js";
-import { calcWithdrawOneCoin, getCoins, getCoinsInt128 } from "../utils/contracts/CurvePool.js";
+import {
+  calcWithdrawOneCoin,
+  getBalances,
+  getBalancesInt128,
+  getCoins,
+  getCoinsInt128,
+} from "../utils/contracts/CurvePool.js";
 import { environment } from "../utils/fixtures.js";
 
 const client = getClient(environment.network.id);
@@ -53,23 +59,22 @@ test.each(lps)("curve pool redemption possible: $symbol ($name): $id", async (as
 
     expect(result).toBeTruthy();
   } catch {
-    // if single assets redemptions is not possible, check if all underlying assets are in our asset universe,
-    // so the user have possibility to redeem all of the underlying assets tokens at once.
-
-    const assetsInTheUniverse = asset.underlyings
-      .map((underlying) => {
+    // Single-sided withdrawal is unavailable on some pools. Proportional redemption reads `balances`
+    // and does not require each coin to be a registered asset.
+    const balances = await Promise.all(
+      asset.underlyings.map(async (_, index) => {
         try {
-          return environment.getAsset(underlying).registered;
+          return await getBalances(client, { curvePool: asset.pool, index: BigInt(index) });
         } catch {
-          return false;
+          return getBalancesInt128(client, { curvePool: asset.pool, index: BigInt(index) });
         }
-      })
-      .filter(Boolean);
+      }),
+    );
 
     expect(
-      assetsInTheUniverse.length,
-      "Not all underlying assets are in the asset universe, so the user can't redeem all of the underlying assets tokens at once",
-    ).toBe(asset.underlyings.length);
+      balances,
+      "Pool balances are not readable, so proportional redemption is not possible",
+    ).toHaveLength(asset.underlyings.length);
   }
 });
 

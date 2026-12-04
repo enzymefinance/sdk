@@ -28,6 +28,32 @@ export function getCoinsInt128(
   });
 }
 
+export function getBalances(
+  client: PublicClient,
+  args: Viem.ContractCallParameters<{ curvePool: Address; index: bigint }>,
+) {
+  return readContract(client, {
+    ...Viem.extractBlockParameters(args),
+    abi: parseAbi(["function balances(uint256 arg0) view returns (uint256)"]),
+    functionName: "balances",
+    address: args.curvePool,
+    args: [args.index],
+  });
+}
+
+export function getBalancesInt128(
+  client: PublicClient,
+  args: Viem.ContractCallParameters<{ curvePool: Address; index: bigint }>,
+) {
+  return readContract(client, {
+    ...Viem.extractBlockParameters(args),
+    abi: parseAbi(["function balances(int128 arg0) view returns (uint256)"]),
+    functionName: "balances",
+    address: args.curvePool,
+    args: [args.index],
+  });
+}
+
 export function calcWithdrawOneCoin(
   client: PublicClient,
   args: Viem.ContractCallParameters<{ curvePool: Address; amount: bigint; index: bigint }>,
