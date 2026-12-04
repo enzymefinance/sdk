@@ -43,10 +43,6 @@ test.each(lps)("curve pool details: $symbol ($name): $id", async (asset) => {
 });
 
 test.each(lps)("curve pool redemption possible: $symbol ($name): $id", async (asset) => {
-  if (!asset.registered) {
-    return;
-  }
-
   try {
     // check if single assets redemptions is possible
     const result = await calcWithdrawOneCoin(client, {

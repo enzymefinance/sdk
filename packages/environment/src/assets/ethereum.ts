@@ -1953,7 +1953,7 @@ export default defineAssetList(Network.ETHEREUM, [
     decimals: 18,
     id: "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
     name: "Synth sUSD (retired)",
-    releases: [],
+    releases: [encore],
     symbol: "sUSD",
     type: AssetType.PRIMITIVE,
     priceFeed: {
